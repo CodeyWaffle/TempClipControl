@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Smart Temperature Clip web control: target alert, drink presets, editable temperature levels. Use with TempClip software 2.5. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -211,6 +212,12 @@ button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowe
   <button id="pressBtn" class="mode" disabled>◯ &nbsp; On press</button>
  </div>
  <div class="hint" id="displayHint" style="margin-top:12px">On press mode allows the device to enter standby after inactivity.</div>
+</section>
+
+<section class="card">
+ <div class="sectiontitle" id="presetTitle">Drink presets</div>
+ <div class="modes" id="presetRow" style="flex-wrap:wrap"></div>
+ <div class="hint" id="presetHint" style="margin-top:12px">Connect, then tap a preset to set the target and level borders.</div>
 </section>
 
 <button id="advancedToggle" class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advancedSection">
@@ -1376,6 +1383,39 @@ $("resetProfileBtn").addEventListener("click", async () => {
 });
 
 window.addEventListener("resize", updateProfileDisplay);
+
+// ---------------- Drink presets (°C): target, level borders, level names ----------------
+const PRESETS = [
+ {label:"☕ Coffee",    target:60, b:[50,60,65], n:["COOL","SIP","HOT","TOO HOT"]},
+ {label:"🍵 Tea",       target:55, b:[45,55,65], n:["COOL","SIP","HOT","TOO HOT"]},
+ {label:"🍲 Soup",      target:60, b:[50,60,70], n:["COOL","EAT","HOT","TOO HOT"]},
+ {label:"🍼 Milk", target:37, b:[35,40,45], n:["COOL","OK","WARM","TOO HOT"]}
+];
+
+async function applyPreset(p) {
+ const hint = $("presetHint");
+ if (!characteristic) { hint.textContent = "Connect to the clip first."; return; }
+ if (!(await send("THRESHOLDS=" + p.b.join(",")))) return;
+ for (let i = 0; i < 4; i++) {
+  if (!(await send("LABEL" + i + "=" + p.n[i]))) return;
+ }
+ profile = { b: [...p.b], n: [...p.n] };
+ loadProfileInputs();
+ updateProfileDisplay();
+ commitTarget(p.target);
+ hint.textContent = p.label + ": target " + fmtTarget(p.target) +
+  (p.target === 37 ? ". Always test a few drops on your wrist before feeding." : ". Sip carefully.");
+ await send("GET_CONFIG");
+}
+
+PRESETS.forEach(p => {
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = "mode";
+ btn.textContent = p.label;
+ btn.addEventListener("click", () => applyPreset(p));
+ $("presetRow").appendChild(btn);
+});
 
 // ---------------- Theme & Language ----------------
 function applyTheme(theme) {
