@@ -203,6 +203,10 @@ button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowe
   <div><div class="controlname" id="alertSoundName">Alert sound</div><div class="hint" id="mutehint">Connect to read status</div></div>
   <button id="muteBtn" class="toggle" disabled>—</button>
  </div>
+ <div class="controlrow" style="margin-top:14px">
+  <div><div class="controlname" id="vibName">Vibration</div><div class="hint" id="vibHint">Vibrates with alerts</div></div>
+  <button id="vibBtn" class="toggle" disabled>—</button>
+ </div>
 </section>
 
 <section class="card">
@@ -905,6 +909,235 @@ const I18N = {
  }
 };
 
+// Text for presets and vibration
+const EXTRA = {
+ "en": {
+  "presetTitle": "Drink presets",
+  "presetHint": "Connect, then tap a preset to set the target and level borders.",
+  "pCoffee": "Coffee",
+  "pTea": "Tea",
+  "pSoup": "Soup",
+  "pMilk": "Milk",
+  "pConnect": "Connect to the clip first.",
+  "pTarget": "target",
+  "pSip": "Sip carefully.",
+  "pWrist": "Always test a few drops on your wrist before feeding.",
+  "vibName": "Vibration",
+  "vibHint": "Vibrates with alerts",
+  "vibOn": "ON",
+  "vibOff": "OFF"
+ },
+ "zh-TW": {
+  "presetTitle": "飲品預設",
+  "presetHint": "連線後點選預設，即可設定目標溫度與等級界線。",
+  "pCoffee": "咖啡",
+  "pTea": "茶",
+  "pSoup": "湯",
+  "pMilk": "牛奶",
+  "pConnect": "請先連接夾子。",
+  "pTarget": "目標",
+  "pSip": "請小口飲用。",
+  "pWrist": "餵食前請務必先滴幾滴在手腕上測試。",
+  "vibName": "震動",
+  "vibHint": "警示時震動",
+  "vibOn": "開",
+  "vibOff": "關"
+ },
+ "zh-CN": {
+  "presetTitle": "饮品预设",
+  "presetHint": "连接后点选预设，即可设置目标温度与等级界线。",
+  "pCoffee": "咖啡",
+  "pTea": "茶",
+  "pSoup": "汤",
+  "pMilk": "牛奶",
+  "pConnect": "请先连接夹子。",
+  "pTarget": "目标",
+  "pSip": "请小口饮用。",
+  "pWrist": "喂食前请务必先滴几滴在手腕上测试。",
+  "vibName": "震动",
+  "vibHint": "警报时震动",
+  "vibOn": "开",
+  "vibOff": "关"
+ },
+ "fr": {
+  "presetTitle": "Préréglages boissons",
+  "presetHint": "Connectez, puis touchez un préréglage pour régler la cible et les seuils.",
+  "pCoffee": "Café",
+  "pTea": "Thé",
+  "pSoup": "Soupe",
+  "pMilk": "Lait",
+  "pConnect": "Connectez d’abord le clip.",
+  "pTarget": "cible",
+  "pSip": "Buvez prudemment.",
+  "pWrist": "Testez toujours quelques gouttes sur le poignet avant de nourrir.",
+  "vibName": "Vibration",
+  "vibHint": "Vibre lors des alertes",
+  "vibOn": "OUI",
+  "vibOff": "NON"
+ },
+ "ja": {
+  "presetTitle": "ドリンクプリセット",
+  "presetHint": "接続してプリセットをタップすると、目標温度とレベル境界を設定できます。",
+  "pCoffee": "コーヒー",
+  "pTea": "お茶",
+  "pSoup": "スープ",
+  "pMilk": "ミルク",
+  "pConnect": "先にクリップを接続してください。",
+  "pTarget": "目標",
+  "pSip": "気をつけて飲んでください。",
+  "pWrist": "授乳前に必ず手首に数滴たらして確認してください。",
+  "vibName": "バイブ",
+  "vibHint": "アラート時に振動",
+  "vibOn": "オン",
+  "vibOff": "オフ"
+ },
+ "ko": {
+  "presetTitle": "음료 프리셋",
+  "presetHint": "연결한 뒤 프리셋을 누르면 목표 온도와 단계 경계가 설정됩니다.",
+  "pCoffee": "커피",
+  "pTea": "차",
+  "pSoup": "수프",
+  "pMilk": "우유",
+  "pConnect": "먼저 클립을 연결하세요.",
+  "pTarget": "목표",
+  "pSip": "조심해서 드세요.",
+  "pWrist": "먹이기 전에 항상 손목에 몇 방울 떨어뜨려 확인하세요.",
+  "vibName": "진동",
+  "vibHint": "알림 시 진동",
+  "vibOn": "켜짐",
+  "vibOff": "꺼짐"
+ },
+ "es": {
+  "presetTitle": "Ajustes de bebidas",
+  "presetHint": "Conecta y toca un ajuste para fijar el objetivo y los límites.",
+  "pCoffee": "Café",
+  "pTea": "Té",
+  "pSoup": "Sopa",
+  "pMilk": "Leche",
+  "pConnect": "Conecta primero el clip.",
+  "pTarget": "objetivo",
+  "pSip": "Bebe con cuidado.",
+  "pWrist": "Prueba siempre unas gotas en la muñeca antes de dar de comer.",
+  "vibName": "Vibración",
+  "vibHint": "Vibra con las alertas",
+  "vibOn": "SÍ",
+  "vibOff": "NO"
+ },
+ "de": {
+  "presetTitle": "Getränke-Vorlagen",
+  "presetHint": "Verbinden und eine Vorlage antippen, um Ziel und Stufengrenzen zu setzen.",
+  "pCoffee": "Kaffee",
+  "pTea": "Tee",
+  "pSoup": "Suppe",
+  "pMilk": "Milch",
+  "pConnect": "Bitte zuerst den Clip verbinden.",
+  "pTarget": "Ziel",
+  "pSip": "Vorsichtig trinken.",
+  "pWrist": "Vor dem Füttern immer ein paar Tropfen am Handgelenk testen.",
+  "vibName": "Vibration",
+  "vibHint": "Vibriert bei Warnungen",
+  "vibOn": "AN",
+  "vibOff": "AUS"
+ },
+ "pt": {
+  "presetTitle": "Predefinições de bebidas",
+  "presetHint": "Conecte e toque numa predefinição para definir o alvo e os limites.",
+  "pCoffee": "Café",
+  "pTea": "Chá",
+  "pSoup": "Sopa",
+  "pMilk": "Leite",
+  "pConnect": "Conecte o clip primeiro.",
+  "pTarget": "alvo",
+  "pSip": "Beba com cuidado.",
+  "pWrist": "Teste sempre umas gotas no pulso antes de alimentar.",
+  "vibName": "Vibração",
+  "vibHint": "Vibra nos alertas",
+  "vibOn": "LIGADA",
+  "vibOff": "DESLIGADA"
+ },
+ "it": {
+  "presetTitle": "Preimpostazioni bevande",
+  "presetHint": "Connetti, poi tocca una preimpostazione per impostare obiettivo e soglie.",
+  "pCoffee": "Caffè",
+  "pTea": "Tè",
+  "pSoup": "Zuppa",
+  "pMilk": "Latte",
+  "pConnect": "Connetti prima la clip.",
+  "pTarget": "obiettivo",
+  "pSip": "Bevi con cautela.",
+  "pWrist": "Prova sempre qualche goccia sul polso prima di dare il latte.",
+  "vibName": "Vibrazione",
+  "vibHint": "Vibra con gli avvisi",
+  "vibOn": "ON",
+  "vibOff": "OFF"
+ },
+ "ru": {
+  "presetTitle": "Пресеты напитков",
+  "presetHint": "Подключитесь и нажмите пресет, чтобы задать цель и границы уровней.",
+  "pCoffee": "Кофе",
+  "pTea": "Чай",
+  "pSoup": "Суп",
+  "pMilk": "Молоко",
+  "pConnect": "Сначала подключите клипсу.",
+  "pTarget": "цель",
+  "pSip": "Пейте осторожно.",
+  "pWrist": "Перед кормлением всегда проверяйте несколько капель на запястье.",
+  "vibName": "Вибрация",
+  "vibHint": "Вибрирует при сигналах",
+  "vibOn": "ВКЛ",
+  "vibOff": "ВЫКЛ"
+ },
+ "ar": {
+  "presetTitle": "إعدادات المشروبات",
+  "presetHint": "اتصل ثم اضغط على إعداد لضبط الهدف وحدود المستويات.",
+  "pCoffee": "قهوة",
+  "pTea": "شاي",
+  "pSoup": "حساء",
+  "pMilk": "حليب",
+  "pConnect": "قم بتوصيل المشبك أولاً.",
+  "pTarget": "الهدف",
+  "pSip": "اشرب بحذر.",
+  "pWrist": "اختبر دائماً بضع قطرات على معصمك قبل الإطعام.",
+  "vibName": "الاهتزاز",
+  "vibHint": "يهتز مع التنبيهات",
+  "vibOn": "تشغيل",
+  "vibOff": "إيقاف"
+ },
+ "vi": {
+  "presetTitle": "Cài sẵn đồ uống",
+  "presetHint": "Kết nối rồi chạm một mục để đặt nhiệt độ đích và các ngưỡng.",
+  "pCoffee": "Cà phê",
+  "pTea": "Trà",
+  "pSoup": "Súp",
+  "pMilk": "Sữa",
+  "pConnect": "Hãy kết nối kẹp trước.",
+  "pTarget": "đích",
+  "pSip": "Uống cẩn thận.",
+  "pWrist": "Luôn thử vài giọt lên cổ tay trước khi cho bú.",
+  "vibName": "Rung",
+  "vibHint": "Rung khi cảnh báo",
+  "vibOn": "BẬT",
+  "vibOff": "TẮT"
+ },
+ "th": {
+  "presetTitle": "เครื่องดื่มที่ตั้งไว้",
+  "presetHint": "เชื่อมต่อแล้วแตะรายการเพื่อตั้งเป้าหมายและขอบเขตระดับ",
+  "pCoffee": "กาแฟ",
+  "pTea": "ชา",
+  "pSoup": "ซุป",
+  "pMilk": "นม",
+  "pConnect": "กรุณาเชื่อมต่อคลิปก่อน",
+  "pTarget": "เป้าหมาย",
+  "pSip": "จิบอย่างระวัง",
+  "pWrist": "หยดทดสอบที่ข้อมือทุกครั้งก่อนป้อน",
+  "vibName": "การสั่น",
+  "vibHint": "สั่นเมื่อแจ้งเตือน",
+  "vibOn": "เปิด",
+  "vibOff": "ปิด"
+ }
+};
+for (const l in EXTRA) Object.assign(I18N[l], EXTRA[l]);
+
 let currentLang = "en";
 try {
  const savedLang = localStorage.getItem("smarttempclip-lang");
@@ -966,7 +1199,7 @@ function setConnected(yes) {
  $("connection").textContent = yes ? t("connected") : t("disconnected");
  $("connection").classList.toggle("online", yes);
  $("connectBtn").textContent = yes ? t("disconnectBtn") : t("connectBtn");
- ["muteBtn", "alwaysBtn", "pressBtn", "cBtn", "fBtn", "resetProfileBtn", "saveProfileBtn"]
+ ["muteBtn", "vibBtn", "alwaysBtn", "pressBtn", "cBtn", "fBtn", "resetProfileBtn", "saveProfileBtn"]
   .forEach(id => $(id).disabled = !yes);
 }
 
@@ -1018,6 +1251,8 @@ function render(s) {
  $("muteBtn").textContent = s.muted ? t("mutedBtn") : t("soundOnBtn");
  $("muteBtn").className = "toggle " + (s.muted ? "off" : "on");
  $("mutehint").textContent = s.muted ? t("muteSilenced") : t("muteEnabled");
+ $("vibBtn").textContent = s.vib === false ? t("vibOff") : t("vibOn");
+ $("vibBtn").className = "toggle " + (s.vib === false ? "off" : "on");
  $("alwaysBtn").classList.toggle("selected", !!s.alwaysOn);
  $("pressBtn").classList.toggle("selected", !s.alwaysOn);
 }
@@ -1111,6 +1346,11 @@ $("muteBtn").addEventListener("click", () => {
  if (!state) return;
  const muted = !state.muted;
  setting("muted", muted, "MUTE=" + (muted ? "1" : "0"));
+});
+$("vibBtn").addEventListener("click", () => {
+ if (!state) return;
+ const vib = state.vib === false;
+ setting("vib", vib, "VIB=" + (vib ? "1" : "0"));
 });
 $("alwaysBtn").addEventListener("click", () => setting("alwaysOn", true, "MODE=1"));
 $("pressBtn").addEventListener("click", () => setting("alwaysOn", false, "MODE=0"));
@@ -1386,15 +1626,15 @@ window.addEventListener("resize", updateProfileDisplay);
 
 // ---------------- Drink presets (°C): target, level borders, level names ----------------
 const PRESETS = [
- {label:"☕ Coffee",    target:60, b:[50,60,65], n:["COOL","SIP","HOT","TOO HOT"]},
- {label:"🍵 Tea",       target:55, b:[45,55,65], n:["COOL","SIP","HOT","TOO HOT"]},
- {label:"🍲 Soup",      target:60, b:[50,60,70], n:["COOL","EAT","HOT","TOO HOT"]},
- {label:"🍼 Milk", target:37, b:[35,40,45], n:["COOL","OK","WARM","TOO HOT"]}
+ {icon:"☕", key:"pCoffee",    target:60, b:[50,60,65], n:["COOL","SIP","HOT","TOO HOT"]},
+ {icon:"🍵", key:"pTea",       target:55, b:[45,55,65], n:["COOL","SIP","HOT","TOO HOT"]},
+ {icon:"🍲", key:"pSoup",      target:60, b:[50,60,70], n:["COOL","EAT","HOT","TOO HOT"]},
+ {icon:"🍼", key:"pMilk", target:37, b:[35,40,45], n:["COOL","OK","WARM","TOO HOT"]}
 ];
 
 async function applyPreset(p) {
  const hint = $("presetHint");
- if (!characteristic) { hint.textContent = "Connect to the clip first."; return; }
+ if (!characteristic) { hint.textContent = t("pConnect"); return; }
  if (!(await send("THRESHOLDS=" + p.b.join(",")))) return;
  for (let i = 0; i < 4; i++) {
   if (!(await send("LABEL" + i + "=" + p.n[i]))) return;
@@ -1403,8 +1643,8 @@ async function applyPreset(p) {
  loadProfileInputs();
  updateProfileDisplay();
  commitTarget(p.target);
- hint.textContent = p.label + ": target " + fmtTarget(p.target) +
-  (p.target === 37 ? ". Always test a few drops on your wrist before feeding." : ". Sip carefully.");
+ hint.textContent = t(p.key) + " · " + t("pTarget") + " " + fmtTarget(p.target) +
+  " · " + t(p.target === 37 ? "pWrist" : "pSip");
  await send("GET_CONFIG");
 }
 
@@ -1412,10 +1652,13 @@ PRESETS.forEach(p => {
  const btn = document.createElement("button");
  btn.type = "button";
  btn.className = "mode";
- btn.textContent = p.label;
+ btn.dataset.preset = p.key;
+ btn.dataset.icon = p.icon;
+ btn.textContent = p.icon + " " + t(p.key);
  btn.addEventListener("click", () => applyPreset(p));
  $("presetRow").appendChild(btn);
 });
+$("presetHint").textContent = t("presetHint");
 
 // ---------------- Theme & Language ----------------
 function applyTheme(theme) {
@@ -1433,6 +1676,8 @@ function applyLanguage() {
  $("langSelect").value = currentLang;
 
  $("subTitle").textContent = t("sub");
+ ["presetTitle", "presetHint", "vibName", "vibHint"].forEach(id => $(id).textContent = t(id));
+ document.querySelectorAll("[data-preset]").forEach(b => b.textContent = b.dataset.icon + " " + t(b.dataset.preset));
  const isLight = document.documentElement.dataset.theme === "light";
  $("themeToggle").textContent = isLight ? t("dark") : t("light");
  const isConnected = !!(device && device.gatt && device.gatt.connected);
